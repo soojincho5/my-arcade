@@ -45,8 +45,13 @@
 
   <!-- ===== 작품 카드 ===== -->
   <section id="works">
-    <div class="eyebrow">WORKS</div>
-    <h2>내 작품 3가지</h2>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">WORKS</div>
+        <h2>아케이드 대표작</h2>
+      </div>
+      <span class="section-meta">STAGE 01 – 03</span>
+    </div>
     <div class="cards">
 
       <!-- 1. 벽돌깨기 -->
@@ -67,12 +72,16 @@
           </svg>
         </span>
         <div class="card-body">
-          <span class="kind">🎮 2D 게임</span>
+          <div class="card-meta">
+            <span class="kind kind-cyan">🎮 2D 게임</span>
+            <span class="file">my_arcade/game.html</span>
+          </div>
           <h3>벽돌깨기</h3>
           <p>크리스마스 밤하늘 배경의 벽돌깨기. 레벨이 오를수록 공이 빨라지고, 최고 점수가 브라우저에 저장돼요.</p>
-          <div class="how">← → / 마우스로 패들 · 스페이스로 발사 · P 일시정지</div>
-          <span class="file">my_arcade/game.html</span>
-          <span class="play">플레이하기 →</span>
+          <div class="card-foot">
+            <span class="how">← → / 마우스로 패들 · 스페이스로 발사 · P 일시정지</span>
+            <span class="play">플레이하기 →</span>
+          </div>
         </div>
       </a>
 
@@ -93,12 +102,16 @@
           </svg>
         </span>
         <div class="card-body">
-          <span class="kind">🏠 3D 공간</span>
+          <div class="card-meta">
+            <span class="kind kind-yellow">🏠 3D 공간</span>
+            <span class="file">3D 실습/home-3d.html</span>
+          </div>
           <h3>우리 집 3D 투어</h3>
           <p>우리 집 구조를 3D로 옮겨 놓은 인터랙티브 모형. 방 버튼이나 바닥을 누르면 그 방으로 카메라가 이동해요.</p>
-          <div class="how">드래그 회전 · 휠 확대 · 바닥 클릭으로 방 이동</div>
-          <span class="file">3D 실습/home-3d.html</span>
-          <span class="play">구경하기 →</span>
+          <div class="card-foot">
+            <span class="how">드래그 회전 · 휠 확대 · 바닥 클릭으로 방 이동</span>
+            <span class="play">구경하기 →</span>
+          </div>
         </div>
       </a>
 
@@ -118,12 +131,16 @@
           </svg>
         </span>
         <div class="card-body">
-          <span class="kind">🌲 3D 미니 RPG</span>
+          <div class="card-meta">
+            <span class="kind kind-cyan">🌲 3D 미니 RPG</span>
+            <span class="file">my_arcade/world.html</span>
+          </div>
           <h3>숲속 마을 보석 찾기</h3>
           <p>숲속 마을을 돌아다니며 보석과 열쇠를 모으는 3인칭 3D 게임. 열쇠로 잠긴 오두막을 열고 모든 보석을 찾으면 클리어!</p>
-          <div class="how">WASD / 방향키 이동 · Shift 달리기 · 드래그로 시점</div>
-          <span class="file">my_arcade/world.html</span>
-          <span class="play">모험하기 →</span>
+          <div class="card-foot">
+            <span class="how">WASD / 방향키 이동 · Shift 달리기 · 드래그로 시점</span>
+            <span class="play">모험하기 →</span>
+          </div>
         </div>
       </a>
 
@@ -132,8 +149,13 @@
 
   <!-- ===== 방명록 ===== -->
   <section id="guestbook">
-    <div class="eyebrow">GUESTBOOK</div>
-    <h2>방명록</h2>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">GUESTBOOK</div>
+        <h2>오락실 방명록</h2>
+      </div>
+      <span class="section-meta wide">INSERT COIN · LEAVE A NOTE</span>
+    </div>
     <div class="guest">
       <form class="gb" id="gbForm">
         <div>
@@ -141,20 +163,29 @@
           <input id="nick" maxlength="20" placeholder="예) 코딩하는 고양이" required>
         </div>
         <div>
-          <label for="msg">소감</label>
+          <div class="label-row">
+            <label for="msg">소감</label>
+            <span class="count"><span id="msgCount">0</span> / 200</span>
+          </div>
           <textarea id="msg" rows="4" maxlength="200" placeholder="작품을 보고 느낀 점을 남겨 주세요!" required></textarea>
         </div>
-        <div class="count"><span id="msgCount">0</span> / 200</div>
         <button type="submit">남기기 ✍️</button>
         <p class="note">※ 글은 이 브라우저에 저장돼요. 같은 컴퓨터·브라우저에서 다시 열면 그대로 남아 있어요.</p>
       </form>
-      <div class="entries" id="entries"></div>
+      <div class="log">
+        <div class="log-head">
+          <span class="log-title">PLAYER LOG</span>
+          <span class="log-count" id="entryCount">0 MESSAGES</span>
+        </div>
+        <div class="entries" id="entries" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>© 2026 my portfolio · Claude Code와 함께 만들었어요</footer>
 
+<script src="site.js"></script>
 <script src="script.js"></script>
 
 </body>

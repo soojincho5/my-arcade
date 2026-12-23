@@ -5,6 +5,7 @@ const nick = document.getElementById('nick');
 const msg = document.getElementById('msg');
 const count = document.getElementById('msgCount');
 const list = document.getElementById('entries');
+const entryCount = document.getElementById('entryCount');
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -21,6 +22,7 @@ function formatDate(t) {
 function render() {
   const items = load();
   list.innerHTML = '';
+  entryCount.textContent = `${items.length} ${items.length === 1 ? 'MESSAGE' : 'MESSAGES'}`;
   if (items.length === 0) {
     list.innerHTML = '<div class="empty">아직 남겨진 글이 없어요.<br>첫 번째 방문 소감을 남겨 주세요! 🙌</div>';
     return;
@@ -31,11 +33,12 @@ function render() {
     el.innerHTML = `
       <div class="entry-head"><span class="entry-name"></span><span class="entry-date"></span></div>
       <div class="entry-msg"></div>
-      <button class="entry-del" title="삭제">✕</button>`;
+      <button type="button" class="entry-del">삭제</button>`;
     // textContent로 넣어서 HTML이 실행되지 않게 함
     el.querySelector('.entry-name').textContent = item.name;
     el.querySelector('.entry-date').textContent = formatDate(item.time);
     el.querySelector('.entry-msg').textContent = item.msg;
+    el.querySelector('.entry-del').setAttribute('aria-label', `${item.name}님의 글 삭제`);
     el.querySelector('.entry-del').onclick = () => {
       if (!confirm('이 글을 삭제할까요?')) return;
       save(load().filter(x => x.time !== item.time));
