@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 작품 포트폴리오</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== 공통 메뉴 ===== -->
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="logo" href="index.html#about">my<span>.</span>portfolio</a>
+    <ul>
+      <li><a href="index.html#about">소개</a></li>
+      <li><a href="index.html#works">작품</a></li>
+      <li><a href="index.html#guestbook">방명록</a></li>
+      <li class="sep"></li>
+      <li><a href="my_arcade/game.html">🎮 벽돌깨기</a></li>
+      <li><a href="3D%20실습/home-3d.html">🏠 우리 집</a></li>
+      <li><a href="my_arcade/world.html">🌲 숲속 마을</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 소개 ===== -->
+  <section id="about" class="intro">
+    <div class="avatar">🧑‍💻</div>
+    <div>
+      <div class="eyebrow">ABOUT ME</div>
+      <h1>안녕하세요!<br>코드로 <em>놀 거리</em>를 만드는 학생입니다.</h1>
+      <p>Claude Code와 함께 HTML·JavaScript를 배우며 직접 게임과 3D 공간을 만들고 있어요.
+         브라우저만 있으면 바로 열어 볼 수 있는 작품들이니, 아래 카드를 눌러 직접 체험해 보세요.</p>
+      <div class="tags">
+        <span class="tag">HTML · CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Canvas 게임</span>
+        <span class="tag">Three.js 3D</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 작품 카드 ===== -->
+  <section id="works">
+    <div class="eyebrow">WORKS</div>
+    <h2>내 작품 3가지</h2>
+    <div class="cards">
+
+      <!-- 1. 벽돌깨기 -->
+      <a class="card" href="my_arcade/game.html">
+        <span class="thumb">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#071028"/><stop offset="1" stop-color="#143a2c"/></linearGradient></defs>
+            <rect width="300" height="170" fill="url(#g1)"/>
+            <g>
+              <rect x="30" y="22" width="44" height="14" rx="3" fill="#ff6b6b"/><rect x="80" y="22" width="44" height="14" rx="3" fill="#ff6b6b"/><rect x="130" y="22" width="44" height="14" rx="3" fill="#ff6b6b"/><rect x="180" y="22" width="44" height="14" rx="3" fill="#ff6b6b"/><rect x="230" y="22" width="44" height="14" rx="3" fill="#ff6b6b"/>
+              <rect x="30" y="40" width="44" height="14" rx="3" fill="#ffd166"/><rect x="80" y="40" width="44" height="14" rx="3" fill="#ffd166"/><rect x="180" y="40" width="44" height="14" rx="3" fill="#ffd166"/><rect x="230" y="40" width="44" height="14" rx="3" fill="#ffd166"/>
+              <rect x="30" y="58" width="44" height="14" rx="3" fill="#06d6a0"/><rect x="130" y="58" width="44" height="14" rx="3" fill="#06d6a0"/><rect x="230" y="58" width="44" height="14" rx="3" fill="#06d6a0"/>
+            </g>
+            <circle cx="160" cy="110" r="7" fill="#fff"/>
+            <rect x="120" y="148" width="80" height="9" rx="4" fill="#9ad1ff"/>
+            <circle cx="40" cy="100" r="1.5" fill="#fff"/><circle cx="260" cy="120" r="1.5" fill="#fff"/><circle cx="90" cy="135" r="1.2" fill="#fff"/>
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="kind">🎮 2D 게임</span>
+          <h3>벽돌깨기</h3>
+          <p>크리스마스 밤하늘 배경의 벽돌깨기. 레벨이 오를수록 공이 빨라지고, 최고 점수가 브라우저에 저장돼요.</p>
+          <div class="how">← → / 마우스로 패들 · 스페이스로 발사 · P 일시정지</div>
+          <span class="file">my_arcade/game.html</span>
+          <span class="play">플레이하기 →</span>
+        </div>
+      </a>
+
+      <!-- 2. 우리 집 3D 투어 -->
+      <a class="card" href="3D%20실습/home-3d.html">
+        <span class="thumb">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="170" fill="#e9e4dc"/>
+            <polygon points="150,40 260,95 150,150 40,95" fill="#d9c7ad"/>
+            <polygon points="150,40 150,95 95,122 40,95" fill="#c9b08c" opacity=".55"/>
+            <polygon points="40,95 40,70 150,15 150,40" fill="#f3efe8"/>
+            <polygon points="150,15 260,70 260,95 150,40" fill="#e2dbd0"/>
+            <line x1="150" y1="40" x2="150" y2="95" stroke="#fff" stroke-width="3"/>
+            <line x1="95" y1="67" x2="205" y2="122" stroke="#fff" stroke-width="3"/>
+            <ellipse cx="110" cy="92" rx="14" ry="7" fill="#e0673a"/>
+            <ellipse cx="190" cy="100" rx="16" ry="8" fill="#6b8f71"/>
+            <ellipse cx="150" cy="125" rx="12" ry="6" fill="#8a6f5a"/>
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="kind">🏠 3D 공간</span>
+          <h3>우리 집 3D 투어</h3>
+          <p>우리 집 구조를 3D로 옮겨 놓은 인터랙티브 모형. 방 버튼이나 바닥을 누르면 그 방으로 카메라가 이동해요.</p>
+          <div class="how">드래그 회전 · 휠 확대 · 바닥 클릭으로 방 이동</div>
+          <span class="file">3D 실습/home-3d.html</span>
+          <span class="play">구경하기 →</span>
+        </div>
+      </a>
+
+      <!-- 3. 숲속 마을 보석 찾기 -->
+      <a class="card" href="my_arcade/world.html">
+        <span class="thumb">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="170" fill="#87ceeb"/>
+            <ellipse cx="150" cy="190" rx="260" ry="90" fill="#7cc36e"/>
+            <path d="M120 170 Q150 120 160 100 L172 100 Q170 130 190 170Z" fill="#d8b98a"/>
+            <polygon points="40,120 58,70 76,120" fill="#2f7d4a"/><rect x="54" y="120" width="8" height="14" fill="#7a5233"/>
+            <polygon points="240,115 260,60 280,115" fill="#2f7d4a"/><rect x="256" y="115" width="8" height="14" fill="#7a5233"/>
+            <rect x="190" y="92" width="38" height="26" fill="#c98b5a"/><polygon points="186,92 209,72 232,92" fill="#a33d2b"/>
+            <polygon points="105,92 113,80 121,92 113,104" fill="#ffe066" stroke="#fff" stroke-width="1"/>
+            <polygon points="215,135 222,124 229,135 222,146" fill="#ff7bd5" stroke="#fff" stroke-width="1"/>
+            <circle cx="150" cy="128" r="7" fill="#ffd6a5"/><rect x="143" y="135" width="14" height="18" rx="4" fill="#3d6fd6"/>
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="kind">🌲 3D 미니 RPG</span>
+          <h3>숲속 마을 보석 찾기</h3>
+          <p>숲속 마을을 돌아다니며 보석과 열쇠를 모으는 3인칭 3D 게임. 열쇠로 잠긴 오두막을 열고 모든 보석을 찾으면 클리어!</p>
+          <div class="how">WASD / 방향키 이동 · Shift 달리기 · 드래그로 시점</div>
+          <span class="file">my_arcade/world.html</span>
+          <span class="play">모험하기 →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== 방명록 ===== -->
+  <section id="guestbook">
+    <div class="eyebrow">GUESTBOOK</div>
+    <h2>방명록</h2>
+    <div class="guest">
+      <form class="gb" id="gbForm">
+        <div>
+          <label for="nick">닉네임</label>
+          <input id="nick" maxlength="20" placeholder="예) 코딩하는 고양이" required>
+        </div>
+        <div>
+          <label for="msg">소감</label>
+          <textarea id="msg" rows="4" maxlength="200" placeholder="작품을 보고 느낀 점을 남겨 주세요!" required></textarea>
+        </div>
+        <div class="count"><span id="msgCount">0</span> / 200</div>
+        <button type="submit">남기기 ✍️</button>
+        <p class="note">※ 글은 이 브라우저에 저장돼요. 같은 컴퓨터·브라우저에서 다시 열면 그대로 남아 있어요.</p>
+      </form>
+      <div class="entries" id="entries"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 my portfolio · Claude Code와 함께 만들었어요</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

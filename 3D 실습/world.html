@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>숲속 마을 – 1단계: 기본 구조</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #87ceeb; }
+  canvas { display: block; }
+  #label {
+    position: fixed; top: 16px; left: 16px;
+    padding: 8px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.85); color: #3b3027;
+    font: 14px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
+</style>
+</head>
+<body>
+<div id="label">숲속 마을 · 1단계: 기본 구조</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ─────────────────────────────────────────────
+// 1. 장면(Scene) + 렌더러 + 하늘색 배경
+// ─────────────────────────────────────────────
+const SKY_COLOR = 0x87ceeb;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(SKY_COLOR);
+scene.fog = new THREE.Fog(SKY_COLOR, 60, 140);   // 멀리 있는 땅은 하늘색으로 흐려지게
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// ─────────────────────────────────────────────
+// 2. 조명: 햇빛 + 은은한 주변광
+// ─────────────────────────────────────────────
+// 주변광: 하늘(위)은 푸르스름, 땅(아래)은 풀색으로 반사되는 느낌
+const ambient = new THREE.HemisphereLight(0xdff1ff, 0x5a7d3a, 0.7);
+scene.add(ambient);
+
+// 햇빛: 비스듬히 내리쬐며 그림자를 만든다
+const sun = new THREE.DirectionalLight(0xfff4e0, 1.6);
+sun.position.set(30, 50, 20);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -50;
+sun.shadow.camera.right = 50;
+sun.shadow.camera.top = 50;
+sun.shadow.camera.bottom = -50;
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 150;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// ─────────────────────────────────────────────
+// 3. 바닥: 넓은 풀밭 + 마을 중앙의 흙길
+// ─────────────────────────────────────────────
+const GROUND_SIZE = 200;
+
+const grass = new THREE.Mesh(
+  new THREE.PlaneGeometry(GROUND_SIZE, GROUND_SIZE),
+  new THREE.MeshStandardMaterial({ color: 0x6fae4a, roughness: 1 })
+);
+grass.rotation.x = -Math.PI / 2;     // 세워진 평면을 눕힌다
+grass.receiveShadow = true;
+scene.add(grass);
+
+// 흙길 재질 (바닥과 겹쳐 깜빡이지 않도록 살짝 띄움)
+const dirtMat = new THREE.MeshStandardMaterial({ color: 0xb08a5a, roughness: 1 });
+const PATH_Y = 0.01;
+
+// 중앙 광장 (나중에 우물이 들어갈 자리)
+const plaza = new THREE.Mesh(new THREE.CircleGeometry(7, 48), dirtMat);
+plaza.rotation.x = -Math.PI / 2;
+plaza.position.y = PATH_Y;
+plaza.receiveShadow = true;
+scene.add(plaza);
+
+// 광장에서 뻗어나가는 십자 모양 흙길
+const PATH_WIDTH = 3.5;
+const PATH_LENGTH = 70;
+function addPath(rotationZ) {
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(PATH_WIDTH, PATH_LENGTH), dirtMat);
+  path.rotation.x = -Math.PI / 2;
+  path.rotation.z = rotationZ;
+  path.position.y = PATH_Y;
+  path.receiveShadow = true;
+  scene.add(path);
+}
+addPath(0);              // 남북 방향
+addPath(Math.PI / 2);    // 동서 방향
+
+// ─────────────────────────────────────────────
+// 4. 플레이어 캐릭터: 몸통 + 머리 (단순한 도형)
+// ─────────────────────────────────────────────
+// 하나의 그룹으로 묶어 두면 3단계에서 group만 움직이면 된다.
+const player = new THREE.Group();
+
+const body = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.45, 0.55, 1.2, 20),
+  new THREE.MeshStandardMaterial({ color: 0x3f7fd9, roughness: 0.6 })
+);
+body.position.y = 0.6;           // 바닥 위에 서도록 높이의 절반만큼 올림
+body.castShadow = true;
+player.add(body);
+
+const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.42, 24, 16),
+  new THREE.MeshStandardMaterial({ color: 0xffd7b0, roughness: 0.7 })
+);
+head.position.y = 1.62;
+head.castShadow = true;
+player.add(head);
+
+// 앞쪽(-Z)을 알 수 있도록 작은 눈 두 개
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x222222 });
+for (const x of [-0.15, 0.15]) {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), eyeMat);
+  eye.position.set(x, 1.68, -0.38);
+  player.add(eye);
+}
+
+player.position.set(0, 0, 10);   // 광장 남쪽 흙길 위에서 시작
+scene.add(player);
+
+// ─────────────────────────────────────────────
+// 5. 3인칭 카메라: 캐릭터 뒤쪽 위에서 캐릭터를 바라봄
+// ─────────────────────────────────────────────
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 300);
+
+// 캐릭터 기준 카메라 위치 (뒤 = +Z, 위 = +Y)
+const CAMERA_OFFSET = new THREE.Vector3(0, 4.5, 8);
+// 카메라가 바라볼 지점 (발끝이 아니라 머리 근처)
+const LOOK_AT_HEIGHT = 1.4;
+
+function updateCamera() {
+  // 캐릭터가 바라보는 방향에 맞춰 오프셋을 회전 (3단계에서 회전이 생겨도 그대로 동작)
+  const offset = CAMERA_OFFSET.clone().applyQuaternion(player.quaternion);
+  camera.position.copy(player.position).add(offset);
+  camera.lookAt(player.position.x, player.position.y + LOOK_AT_HEIGHT, player.position.z);
+}
+updateCamera();
+
+// ─────────────────────────────────────────────
+// 6. 화면 크기 변경 대응
+// ─────────────────────────────────────────────
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ─────────────────────────────────────────────
+// 렌더 루프 (3단계의 이동·애니메이션이 여기에 들어갈 예정)
+// ─────────────────────────────────────────────
+function animate() {
+  requestAnimationFrame(animate);
+  updateCamera();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #1b2a44 0%, #0c1424 75%);
+    font-family: "Georgia", "Malgun Gothic", serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+
+  /* ---------- 색상 ---------- */
+  :root {
+    --ivory:    #f7f2e8;   /* 제목 글자, 카드 테두리 */
+    --paper:    #fbf8f1;   /* 안쪽 종이 */
+    --pine:     #24473a;   /* 짙은 상록색 */
+    --wine:     #8c2f39;   /* 와인색 포인트 */
+    --champagne:#d8c9a3;   /* 은은한 샴페인 골드 */
+  }
+
+  /* ---------- 카드 구조 (가로형, 위로 넘겨 여는 카드) ---------- */
+  .stage { perspective: 2400px; z-index: 1; }
+  .card {
+    --w: min(88vw, 640px, 62vh);
+    position: relative;
+    width: var(--w);
+    aspect-ratio: 10 / 7;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(.6,.05,.3,1);
+  }
+  .card.open { transform: translateY(50%); }
+
+  .page, .face {
+    position: absolute; inset: 0;
+    border-radius: 4px 4px 12px 12px;
+    overflow: hidden;
+  }
+
+  /* 안쪽 아래 면 (메시지) */
+  .inside {
+    background: var(--paper);
+    border: 8px solid var(--ivory);
+    box-shadow: 0 24px 50px rgba(0,0,0,.5), inset 0 0 0 1px rgba(36,71,58,.25);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5% 10%;
+    color: #2f3a33;
+  }
+
+  /* 표지 (위쪽 모서리를 축으로 회전) */
+  .cover {
+    position: absolute; inset: 0;
+    transform-origin: center top;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(.6,.05,.3,1);
+    z-index: 2;
+  }
+  .card.open .cover { transform: rotateX(180deg); }
+  .card:not(.open):hover .cover { transform: rotateX(14deg); }
+
+  .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front {
+    background: linear-gradient(#0f1f38 0%, #1d3557 55%, #3c5a80 100%);
+    border: 8px solid var(--ivory);
+    box-shadow: 0 24px 50px rgba(0,0,0,.5);
+  }
+  .back {
+    transform: rotateX(180deg);
+    border-radius: 12px 12px 4px 4px;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.09) 0 1.5px, transparent 2.5px) 0 0 / 26px 26px,
+      linear-gradient(160deg, #2b5444, var(--pine));
+    border: 8px solid var(--ivory);
+    display: flex; align-items: center; justify-content: center; gap: 6%;
+    color: var(--ivory);
+  }
+  .front svg { width: 100%; height: 100%; display: block; }
+
+  /* ---------- 앞표지 글자 ---------- */
+  .front .title {
+    position: absolute; left: 6%; top: 16%;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: calc(var(--w) * 0.135);
+    line-height: 1.05;
+    color: var(--ivory);
+    text-shadow: 0 0 14px rgba(255,255,255,.35), 0 3px 8px rgba(0,0,0,.45);
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  .front .title span { display: block; padding-left: 14%; }
+  .front .sub {
+    position: absolute; left: 7%; top: 56%;
+    font-size: calc(var(--w) * 0.024);
+    letter-spacing: .35em;
+    color: var(--champagne);
+  }
+  .hint {
+    position: absolute; bottom: 3%; left: 0; right: 0; text-align: center;
+    font-size: calc(var(--w) * 0.022);
+    color: #4a5a70; letter-spacing: .05em;
+    animation: blink 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+  @keyframes glow {
+    from { text-shadow: 0 0 8px rgba(255,255,255,.2), 0 3px 8px rgba(0,0,0,.45); }
+    to   { text-shadow: 0 0 20px rgba(255,255,255,.55), 0 3px 8px rgba(0,0,0,.45); }
+  }
+
+  /* ---------- 표지 안쪽 ---------- */
+  .back .wreath { width: 34%; height: auto; }
+  .back .greet {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: calc(var(--w) * 0.06);
+    line-height: 1.3;
+    text-align: center;
+  }
+  .back .greet small {
+    display: block; margin-top: 6%;
+    font-family: "Georgia", serif;
+    font-size: .45em; letter-spacing: .4em; color: var(--champagne);
+  }
+
+  /* ---------- 메시지 ---------- */
+  .inside > * {
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .card.open .inside > * { opacity: 1; transform: none; }
+  .card.open .inside > *:nth-child(1) { transition-delay: 1.0s; }
+  .card.open .inside > *:nth-child(2) { transition-delay: 1.3s; }
+  .card.open .inside > *:nth-child(3) { transition-delay: 1.6s; }
+  .card.open .inside > *:nth-child(4) { transition-delay: 1.9s; }
+
+  .inside .to, .inside .from {
+    font-size: calc(var(--w) * 0.026);
+    color: var(--wine);
+  }
+  .inside .from { text-align: right; margin-top: 3%; }
+  .inside h2 {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-weight: normal;
+    font-size: calc(var(--w) * 0.08);
+    color: var(--pine);
+    margin: 2% 0 3%;
+    text-align: center;
+  }
+  .inside p {
+    font-size: calc(var(--w) * 0.025);
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  .twinkle { animation: twinkle 1.6s ease-in-out infinite alternate; }
+  .twinkle.d1 { animation-delay: .4s; }
+  .twinkle.d2 { animation-delay: .8s; }
+  .twinkle.d3 { animation-delay: 1.2s; }
+  @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
+  .star-top { transform-origin: 560px 78px; animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="stage">
+  <div class="card" id="card" title="클릭해서 열기 / 닫기">
+
+    <!-- 안쪽: 메시지 -->
+    <div class="page inside">
+      <div class="to">To. 소중한 당신에게</div>
+      <h2>Merry Christmas</h2>
+      <p>
+        올 한 해도 정말 수고 많았어요.<br>
+        따뜻하고 행복한 크리스마스 보내시고,<br>
+        새해에도 늘 건강과 행운이 함께하길 바랍니다.
+      </p>
+      <div class="from">From. 산타가 🎅</div>
+    </div>
+
+    <!-- 표지 -->
+    <div class="cover">
+      <!-- 앞면 -->
+      <div class="face front">
+        <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+          <!-- 별 -->
+          <g fill="#fff">
+            <circle class="twinkle"    cx="60"  cy="40"  r="1.6"/>
+            <circle class="twinkle d1" cx="180" cy="30"  r="1.2"/>
+            <circle class="twinkle d2" cx="320" cy="60"  r="1.8"/>
+            <circle class="twinkle d3" cx="400" cy="25"  r="1.2"/>
+            <circle class="twinkle d1" cx="690" cy="160" r="1.4"/>
+            <circle class="twinkle d2" cx="770" cy="220" r="1.3"/>
+            <circle class="twinkle"    cx="460" cy="110" r="1.1"/>
+            <circle class="twinkle d3" cx="30"  cy="250" r="1.5"/>
+            <circle class="twinkle d2" cx="350" cy="200" r="1.2"/>
+          </g>
+          <!-- 달 -->
+          <circle cx="730" cy="70" r="26" fill="#f4efe2" opacity=".95"/>
+          <circle cx="742" cy="62" r="24" fill="#132540"/>
+
+          <!-- 언덕 -->
+          <path d="M0 410 Q 200 340 400 390 T 800 370 V560 H0Z" fill="#c4d1e4"/>
+          <path d="M0 450 Q 220 400 440 445 T 800 430 V560 H0Z" fill="#e3e9f3"/>
+
+          <!-- 작은 나무들 -->
+          <g fill="#2a5546">
+            <path d="M250 440 L275 380 L300 440Z"/><path d="M256 410 L275 360 L294 410Z"/>
+            <rect x="271" y="440" width="8" height="12" fill="#5a3a22"/>
+            <path d="M310 455 L326 415 L342 455Z"/>
+            <rect x="323" y="455" width="6" height="9" fill="#5a3a22"/>
+          </g>
+
+          <!-- 큰 트리 -->
+          <g>
+            <rect x="542" y="455" width="36" height="42" fill="#5e3b24"/>
+            <path d="M395 462 L560 300 L725 462Z" fill="#1d4d3b"/>
+            <path d="M435 357 L560 210 L685 357Z" fill="#235a45"/>
+            <path d="M470 262 L560 140 L650 262Z" fill="#2a674f"/>
+            <path d="M500 177 L560 82 L620 177Z" fill="#317559"/>
+
+            <!-- 가랜드 -->
+            <g stroke="#d8c9a3" stroke-width="2.5" fill="none" opacity=".9">
+              <path d="M512 165 Q 565 185 608 160"/>
+              <path d="M485 245 Q 560 275 636 240"/>
+              <path d="M450 340 Q 560 380 670 335"/>
+              <path d="M412 445 Q 560 490 708 440"/>
+            </g>
+
+            <!-- 장식 -->
+            <circle class="twinkle"    cx="545" cy="148" r="7" fill="#c8414b"/>
+            <circle class="twinkle d2" cx="582" cy="140" r="7" fill="#dfe6ee"/>
+            <circle class="twinkle d1" cx="510" cy="228" r="8" fill="#d8c9a3"/>
+            <circle class="twinkle d3" cx="560" cy="238" r="8" fill="#c8414b"/>
+            <circle class="twinkle"    cx="612" cy="222" r="8" fill="#8ec5e6"/>
+            <circle class="twinkle d2" cx="586" cy="196" r="7" fill="#dfe6ee"/>
+            <circle class="twinkle d3" cx="480" cy="322" r="9" fill="#8ec5e6"/>
+            <circle class="twinkle d1" cx="530" cy="332" r="9" fill="#d8c9a3"/>
+            <circle class="twinkle"    cx="592" cy="326" r="9" fill="#c8414b"/>
+            <circle class="twinkle d2" cx="645" cy="316" r="9" fill="#dfe6ee"/>
+            <circle class="twinkle d3" cx="552" cy="290" r="8" fill="#8ec5e6"/>
+            <circle class="twinkle d1" cx="440" cy="432" r="9" fill="#c8414b"/>
+            <circle class="twinkle"    cx="500" cy="428" r="9" fill="#dfe6ee"/>
+            <circle class="twinkle d2" cx="560" cy="442" r="9" fill="#d8c9a3"/>
+            <circle class="twinkle d3" cx="622" cy="432" r="9" fill="#8ec5e6"/>
+            <circle class="twinkle d1" cx="682" cy="428" r="9" fill="#c8414b"/>
+            <circle class="twinkle d2" cx="602" cy="392" r="8" fill="#d8c9a3"/>
+            <circle class="twinkle"    cx="520" cy="388" r="8" fill="#8ec5e6"/>
+
+            <!-- 꼭대기 별 -->
+            <g class="star-top">
+              <polygon points="560,52 566.5,69.1 584.7,70 570.5,81.4 575.3,99 560,89 544.7,99 549.5,81.4 535.3,70 553.5,69.1"
+                       fill="#f2d98c" stroke="#fff8dc" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- 선물 -->
+          <g>
+            <rect x="450" y="470" width="52" height="42" fill="#8c2f39"/>
+            <rect x="471" y="470" width="10" height="42" fill="#d8c9a3"/>
+            <rect x="450" y="486" width="52" height="8"  fill="#d8c9a3"/>
+            <rect x="620" y="478" width="46" height="34" fill="#3c5a80"/>
+            <rect x="638" y="478" width="9"  height="34" fill="#f7f2e8"/>
+            <rect x="660" y="488" width="36" height="24" fill="#2a674f"/>
+            <rect x="674" y="488" width="7"  height="24" fill="#c8414b"/>
+          </g>
+
+          <!-- 눈사람 -->
+          <g transform="translate(150 455) scale(.95)">
+            <circle cx="0" cy="30" r="28" fill="#fff"/>
+            <circle cx="0" cy="-12" r="20" fill="#fff"/>
+            <circle cx="-6" cy="-16" r="2.4" fill="#222"/>
+            <circle cx="6" cy="-16" r="2.4" fill="#222"/>
+            <path d="M0 -11 L14 -8 L0 -6Z" fill="#e07a3a"/>
+            <rect x="-16" y="2" width="32" height="6" rx="3" fill="#8c2f39"/>
+            <rect x="-14" y="-44" width="28" height="18" fill="#222"/>
+            <rect x="-20" y="-28" width="40" height="4" fill="#222"/>
+            <circle cx="0" cy="22" r="2.5" fill="#222"/>
+            <circle cx="0" cy="36" r="2.5" fill="#222"/>
+          </g>
+
+          <!-- 앞쪽 눈 -->
+          <path d="M0 505 Q 200 485 400 508 T 800 500 V560 H0Z" fill="#ffffff"/>
+        </svg>
+        <div class="title">Merry<span>Christmas</span></div>
+        <div class="sub">SEASON'S GREETINGS</div>
+        <div class="hint">▲ 클릭해서 카드를 열어보세요</div>
+      </div>
+
+      <!-- 뒷면 (펼쳤을 때 위쪽 면) -->
+      <div class="face back">
+        <svg class="wreath" viewBox="0 0 200 200">
+          <g fill="#1a3d30">
+            <circle cx="100" cy="30" r="22"/><circle cx="150" cy="50" r="22"/>
+            <circle cx="170" cy="100" r="22"/><circle cx="150" cy="150" r="22"/>
+            <circle cx="100" cy="170" r="22"/><circle cx="50" cy="150" r="22"/>
+            <circle cx="30" cy="100" r="22"/><circle cx="50" cy="50" r="22"/>
+          </g>
+          <g fill="#3a7a5e">
+            <circle cx="125" cy="35" r="16"/><circle cx="163" cy="75" r="16"/>
+            <circle cx="163" cy="125" r="16"/><circle cx="125" cy="165" r="16"/>
+            <circle cx="75" cy="165" r="16"/><circle cx="37" cy="125" r="16"/>
+            <circle cx="37" cy="75" r="16"/><circle cx="75" cy="35" r="16"/>
+          </g>
+          <circle cx="100" cy="100" r="52" fill="#24473a"/>
+          <g fill="#c8414b">
+            <circle class="twinkle"    cx="100" cy="14"  r="6"/>
+            <circle class="twinkle d1" cx="180" cy="100" r="6"/>
+            <circle class="twinkle d3" cx="20"  cy="100" r="6"/>
+            <circle class="twinkle d2" cx="158" cy="40"  r="5" fill="#f7f2e8"/>
+            <circle class="twinkle"    cx="42"  cy="40"  r="5" fill="#f7f2e8"/>
+          </g>
+          <path d="M80 165 L100 150 L120 165 L112 188 L100 170 L88 188Z" fill="#8c2f39"/>
+          <circle cx="100" cy="158" r="7" fill="#a8434d"/>
+        </svg>
+        <div class="greet">Warm Wishes<small>2026</small></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // 카드 열기 / 닫기
+  const card = document.getElementById('card');
+  card.addEventListener('click', () => card.classList.toggle('open'));
+
+  // 눈 내리기
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    const count = Math.floor(W * H / 9000);
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.8 + 0.8,
+      s: Math.random() * 0.9 + 0.4,
+      d: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath();
+    for (const f of flakes) {
+      f.d += 0.01;
+      f.y += f.s;
+      f.x += Math.sin(f.d) * 0.5;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+</script>
+</body>
+</html>
